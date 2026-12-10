@@ -3493,12 +3493,91 @@ img {
 /* ============================================================= */
 /* HOLIDAY THEME — seasonal; delete this block to revert         */
 /* ============================================================= */
+/* --- Holiday hero: bright festive scene, headline-led, dark copy --- */
 .hero {
-    background-image: linear-gradient(rgba(6,12,9,0.20), rgba(6,12,9,0.55)), url("/assets/images/xmas-hero.webp");
+    background-image: url("/assets/images/xmas-hero-desktop.webp");
     background-size: cover;
     background-position: center;
+    background-color: #cfe4f5;
+    justify-content: flex-start;   /* push copy into the open left zone */
+    align-items: center;
+    text-align: left;
 }
 .hero-video { display: none !important; }
+.hero > .hero-content { display: none !important; }   /* hide evergreen logo hero for the season */
+
+.hero-holiday {
+    position: relative;
+    z-index: 2;
+    max-width: 560px;
+    padding: 0 24px 0 7vw;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.hero-holiday .hh-eyebrow {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #c0202e;
+    margin-bottom: 14px;
+}
+.hero-holiday .hh-headline {
+    font-family: var(--font-heading);
+    font-size: clamp(2.6rem, 5.2vw, 4.2rem);
+    line-height: 1.02;
+    font-weight: 800;
+    color: #10264a;
+    margin: 0 0 18px;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.55);
+}
+.hero-holiday .hh-headline .hh-free { color: #c0202e; }
+.hero-holiday .hh-sub {
+    font-size: 1.12rem;
+    line-height: 1.6;
+    color: #2d4260;
+    max-width: 460px;
+    margin: 0 0 30px;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.5);
+}
+.hero-holiday .hh-sub b { color: #10264a; font-weight: 800; letter-spacing: 1px; }
+.hero-holiday .hh-btn {
+    background: linear-gradient(135deg, #c0202e, #8f1420);
+    color: #fff;
+    border: 1.5px solid rgba(231,200,119,0.8);
+    font-weight: 700;
+    padding: 15px 34px;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(143,20,32,0.32);
+    transition: transform .15s, filter .15s;
+}
+.hero-holiday .hh-btn:hover { transform: translateY(-2px); filter: brightness(1.07); }
+
+@media (max-width: 768px) {
+    .hero {
+        background-image: url("/assets/images/xmas-hero-mobile.webp");
+        background-position: center top;
+        justify-content: center;
+        align-items: flex-end;    /* copy drops into the open bottom zone */
+        text-align: center;
+    }
+    .hero-holiday {
+        width: 100%;
+        max-width: 440px;
+        padding: 0 26px 10vh;
+        align-items: center;
+    }
+    .hero-holiday .hh-headline {
+        text-align: center;
+        font-size: clamp(2.1rem, 11vw, 3rem);
+    }
+    .hero-holiday .hh-headline .hh-free { display: block; }   /* "Free" on its own line */
+    .hero-holiday .hh-sub { text-align: center; font-size: 1.02rem; }
+    .hero-holiday .hh-btn { width: 100%; max-width: 340px; text-align: center; }
+}
 
 .product-image::before {
     content: "";
