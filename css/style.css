@@ -3489,3 +3489,27 @@ img {
     .all-products-grid .section-title { font-size: 1.6rem; }
     .all-products-grid .section-subtitle { margin-bottom: 28px; }
 }
+
+/* ============================================================= */
+/* HOLIDAY THEME — seasonal; delete this block to revert         */
+/* ============================================================= */
+.hero {
+    background-image: linear-gradient(rgba(6,12,9,0.20), rgba(6,12,9,0.55)), url("/assets/images/xmas-hero.webp");
+    background-size: cover;
+    background-position: center;
+}
+.hero-video { display: none !important; }
+
+.product-image::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 58px;
+    height: 42px;
+    background: url("/assets/images/santa-hat.png") no-repeat center / contain;
+    z-index: 6;
+    pointer-events: none;
+    transform: rotate(6deg);
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.45));
+}
