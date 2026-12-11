@@ -61,6 +61,9 @@
             var bH = Math.round(a.getBoundingClientRect().height);
             a.style.top = navH + 'px';                              // just below the nav
             document.body.style.paddingTop = (basePad + bH) + 'px'; // clear the banner
+            // Anchor jumps (e.g. hero "Shop the Holiday Deals" -> #all-products) must
+            // land below the fixed nav + banner, not hidden behind them.
+            document.documentElement.style.scrollPaddingTop = (navH + bH + 6) + 'px';
         }
         layout();
         window.addEventListener('resize', layout);
