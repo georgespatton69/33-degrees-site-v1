@@ -16,7 +16,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/style.css?v=150">
+    <link rel="stylesheet" href="/css/style.css?v=151">
     <script src="/js/affiliate.js?v=1"></script>
     <link rel="canonical" href="https://33degreesofhealing.com/gold-triz-holiday/">
     <meta property="og:type" content="website">
@@ -161,10 +161,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <span class="bogo-code-note">Add 2+ &rarr; save 30%</span>
                 </div>
                 <div class="product-variants"></div>
-                <button class="add-to-cart-btn" disabled>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
-                    Add to Cart
-                </button>
+                <div class="gt-cta-row">
+                    <button class="add-to-cart-btn" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                        Add to Cart
+                    </button>
+                    <button class="coa-btn" data-coa-btn type="button">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+                        View COA
+                    </button>
+                </div>
                 <table class="gt-spec"><caption>Specifications &middot; Gold 33</caption>
                     <tr><td class="k">Molecular Formula</td><td>C221H342N46O68</td></tr>
                     <tr><td class="k">Molecular Weight (g/mol)</td><td>4731.42</td></tr>
@@ -209,10 +215,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <span class="bogo-code-note">Add 2+ &rarr; save 30%</span>
                 </div>
                 <div class="product-variants"></div>
-                <button class="add-to-cart-btn" disabled>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
-                    Add to Cart
-                </button>
+                <div class="gt-cta-row">
+                    <button class="add-to-cart-btn" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                        Add to Cart
+                    </button>
+                    <button class="coa-btn" data-coa-btn type="button">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+                        View COA
+                    </button>
+                </div>
                 <table class="gt-spec"><caption>Specifications &middot; Triz 33</caption>
                     <tr><td class="k">Molecular Formula</td><td>C225H348N48O68</td></tr>
                     <tr><td class="k">Molecular Weight (g/mol)</td><td>4813.45</td></tr>
@@ -231,6 +243,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
         </div>
     </section>
+
+    <!-- Per-product COA modal (populated by bogo-landing.js) -->
+    <div class="coa-modal" id="coa-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="coa-modal-title">
+        <div class="coa-modal-card">
+            <div class="coa-modal-head">
+                <div>
+                    <h3 id="coa-modal-title">Certificates of Analysis</h3>
+                    <p id="coa-modal-sub">Third-party lab results</p>
+                </div>
+                <button class="coa-modal-close" data-coa-close aria-label="Close">&times;</button>
+            </div>
+            <div class="coa-modal-list" id="coa-modal-list"></div>
+        </div>
+    </div>
 
     <footer class="site-footer">
         <div class="footer-container" style="text-align: center; padding: 40px 24px;">
@@ -255,7 +281,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     });
     </script>
     <script src="/js/cart.js?v=8"></script>
-    <script src="/js/bogo-landing.js?v=1"></script>
+    <script src="/js/bogo-landing.js?v=2"></script>
     <script src="/js/search.js?v=13"></script>
     <script src="/js/age-gate.js?v=2"></script>
 </body>

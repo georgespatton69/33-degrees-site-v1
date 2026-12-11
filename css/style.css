@@ -3592,3 +3592,78 @@ img {
     transform: rotate(6deg);
     filter: drop-shadow(0 2px 5px rgba(0,0,0,0.45));
 }
+
+/* ==========================================================================
+   Per-product COA button + modal (Gold/Triz + BOGO landing pages)
+   Shows ONLY the clicked product's Certificates of Analysis.
+   ========================================================================== */
+.gt-cta-row {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+.gt-cta-row .add-to-cart-btn { flex: 1 1 200px; justify-content: center; }
+.coa-btn {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 14px 20px; font-size: 0.9rem; font-weight: 600;
+    background: #fff; color: var(--gold, #c69a3a);
+    border: 1.5px solid var(--gold, #c69a3a);
+    border-radius: 8px; cursor: pointer; transition: background 0.2s, color 0.2s;
+    font-family: var(--font-body);
+}
+.coa-btn:hover { background: var(--gold, #c69a3a); color: #fff; }
+.coa-btn svg { width: 17px; height: 17px; }
+
+.coa-modal {
+    display: none;
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(12, 18, 30, 0.62);
+    align-items: center; justify-content: center;
+    padding: 20px;
+}
+.coa-modal.open { display: flex; }
+.coa-modal-card {
+    background: #fff; width: 100%; max-width: 540px;
+    max-height: 82vh; display: flex; flex-direction: column;
+    border-radius: 14px; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    animation: coaIn 0.18s ease;
+}
+@keyframes coaIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.coa-modal-head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 14px; padding: 22px 24px 16px;
+    border-bottom: 1px solid rgba(60,50,30,0.12);
+}
+.coa-modal-head h3 { margin: 0; font-size: 1.1rem; color: #1b1915; font-family: var(--font-heading, serif); }
+.coa-modal-head p { margin: 4px 0 0; font-size: 0.78rem; color: #6a6258; }
+.coa-modal-close {
+    flex: 0 0 auto; background: none; border: none; cursor: pointer;
+    font-size: 1.5rem; line-height: 1; color: #8a8278; padding: 0 2px;
+}
+.coa-modal-close:hover { color: #1b1915; }
+.coa-modal-list { padding: 8px 24px 22px; overflow-y: auto; }
+.coa-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 13px 0; border-top: 1px solid rgba(60,50,30,0.1);
+}
+.coa-row:first-child { border-top: none; }
+.coa-row-meta { min-width: 0; }
+.coa-row-size { font-weight: 700; font-size: 0.92rem; color: #2a2622; }
+.coa-row-size .coa-verified { color: #2e8b57; font-weight: 600; font-size: 0.72rem; margin-left: 7px; }
+.coa-row-sub { font-size: 0.74rem; color: #7a7268; margin-top: 2px; line-height: 1.4; }
+.coa-row-link {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px;
+    padding: 8px 14px; font-size: 0.82rem; font-weight: 600;
+    background: var(--gold, #c69a3a); color: #fff; text-decoration: none;
+    border-radius: 7px; transition: opacity 0.2s;
+}
+.coa-row-link:hover { opacity: 0.88; }
+.coa-modal-empty { padding: 24px; text-align: center; color: #7a7268; font-size: 0.9rem; }
+@media (max-width: 480px) {
+    .coa-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .coa-row-link { align-self: stretch; justify-content: center; }
+}
