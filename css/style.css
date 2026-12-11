@@ -3613,6 +3613,16 @@ img {
 }
 
 /* ==========================================================================
+   Product specification table (shared across landing + product pages)
+   ========================================================================== */
+.gt-spec { width: 100%; border-collapse: collapse; margin: 24px 0 2px; }
+.gt-spec caption { text-align: left; font-weight: 800; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: #c69a3a; padding-bottom: 10px; }
+.gt-spec td { border-top: 1px solid rgba(60,50,30,0.14); padding: 11px 2px; vertical-align: top; font-size: 0.88rem; color: #2a2622; }
+.gt-spec td.k { color: #6a6258; font-weight: 700; width: 44%; padding-right: 14px; }
+.gt-spec td.seq { font-size: 0.78rem; line-height: 1.55; word-break: break-word; }
+.gt-spec + .gt-spec { margin-top: 6px; }
+
+/* ==========================================================================
    Per-product COA button + modal (Gold/Triz + BOGO landing pages)
    Shows ONLY the clicked product's Certificates of Analysis.
    ========================================================================== */
