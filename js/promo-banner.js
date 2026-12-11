@@ -46,7 +46,7 @@
         a.href = HREF;
         a.setAttribute('aria-label', 'Buy 4 get 2 free on select research peptides — shop now');
         a.innerHTML =
-            '<span class="pb-offer">🔥 <strong>Buy 4, Get 2 Free</strong>' +
+            '<span class="pb-offer">🎄 <strong>Buy 4, Get 2 Free</strong>' +
             '<span class="pb-long"> on select GH peptides</span></span>' +
             '<span class="pb-deal"><span class="pb-codes">' + CODES + '</span> ' +
             '<span class="pb-arrow">→</span></span>';
