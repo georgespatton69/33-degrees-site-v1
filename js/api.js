@@ -38,6 +38,84 @@
         return legacyMatch ? legacyMatch[1] : null;
     }
 
+    // ---- Per-product COA modal (shows ONLY the viewed product's COAs) ----
+
+    function coaEsc(s) {
+        return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function coaFmtDate(d) {
+        if (!d) return '';
+        const p = String(d).split('-');
+        if (p.length !== 3) return d;
+        const m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][parseInt(p[1], 10) - 1] || p[1];
+        return m + ' ' + parseInt(p[2], 10) + ', ' + p[0];
+    }
+    function coaSizeNum(s) {
+        const m = /(\d+(?:\.\d+)?)/.exec(String(s || ''));
+        return m ? parseFloat(m[1]) : 0;
+    }
+    function ensureCoaModal() {
+        if (document.getElementById('coa-modal')) return;
+        const el = document.createElement('div');
+        el.className = 'coa-modal';
+        el.id = 'coa-modal';
+        el.setAttribute('aria-hidden', 'true');
+        el.setAttribute('role', 'dialog');
+        el.setAttribute('aria-modal', 'true');
+        el.innerHTML =
+            '<div class="coa-modal-card">' +
+            '<div class="coa-modal-head"><div><h3 id="coa-modal-title">Certificates of Analysis</h3>' +
+            '<p id="coa-modal-sub">Third-party lab results</p></div>' +
+            '<button class="coa-modal-close" data-coa-close aria-label="Close">&times;</button></div>' +
+            '<div class="coa-modal-list" id="coa-modal-list"></div></div>';
+        document.body.appendChild(el);
+        el.addEventListener('click', function (e) {
+            if (e.target === el || (e.target.closest && e.target.closest('[data-coa-close]'))) closeCoaModal();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && el.classList.contains('open')) closeCoaModal();
+        });
+    }
+    function openCoaModal(productName, labs) {
+        ensureCoaModal();
+        const modal = document.getElementById('coa-modal');
+        const list = document.getElementById('coa-modal-list');
+        const title = document.getElementById('coa-modal-title');
+        const sub = document.getElementById('coa-modal-sub');
+        const usable = (labs || []).filter(l => l && l.coa_url);
+        if (title) title.textContent = 'Certificates of Analysis — ' + productName;
+        if (sub) sub.textContent = usable.length
+            ? usable.length + ' third-party lab report' + (usable.length === 1 ? '' : 's') + ' for ' + productName
+            : 'No published lab reports yet.';
+        usable.sort((a, b) => {
+            const sd = coaSizeNum(b.variant_size) - coaSizeNum(a.variant_size);
+            return sd !== 0 ? sd : String(b.test_date || '').localeCompare(String(a.test_date || ''));
+        });
+        list.innerHTML = usable.map(l => {
+            const parts = [];
+            if (l.batch_number) parts.push('Batch ' + coaEsc(l.batch_number));
+            if (l.purity_percentage) parts.push(coaEsc(l.purity_percentage) + '% purity');
+            if (l.testing_lab) parts.push(coaEsc(l.testing_lab));
+            if (l.test_date) parts.push(coaEsc(coaFmtDate(l.test_date)));
+            return '<div class="coa-row"><div class="coa-row-meta">' +
+                '<div class="coa-row-size">' + coaEsc(l.variant_size || 'COA') +
+                (l.identity_confirmed ? '<span class="coa-verified">✓ Identity confirmed</span>' : '') + '</div>' +
+                '<div class="coa-row-sub">' + parts.join(' · ') + '</div></div>' +
+                '<a class="coa-row-link" href="' + coaEsc(l.coa_url) + '" target="_blank" rel="noopener">View COA ↗</a></div>';
+        }).join('');
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeCoaModal() {
+        const modal = document.getElementById('coa-modal');
+        if (!modal) return;
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
     // ---- Product Card Hydration (homepage + compounds page) ----
 
     async function hydrateProductCards() {
@@ -155,12 +233,20 @@
             if (firstAvailable) firstAvailable.click();
         }
 
-        // Show "Lab Results" button only when product has published lab results
+        // Show a per-product "View COA" button only when this product has published COAs.
+        // Opens a modal listing ONLY this product's reports (not the sitewide lab-testing page).
         const labContainer = document.querySelector('.product-lab-results');
-        if (labContainer && product.lab_results && product.lab_results.length > 0) {
-            labContainer.innerHTML = `
-                <a href="/lab-testing/" class="btn btn-outline lab-results-btn">Lab Results</a>
-            `;
+        const productCoas = (product.lab_results || []).filter(l => l && l.coa_url);
+        if (labContainer && productCoas.length > 0) {
+            ensureCoaModal();
+            labContainer.innerHTML =
+                '<button class="coa-btn" type="button" data-open-coa>' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
+                '<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>' +
+                '<polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg> View COA</button>';
+            const pName = product.name || slug;
+            const btn = labContainer.querySelector('[data-open-coa]');
+            if (btn) btn.addEventListener('click', () => openCoaModal(pName, productCoas));
         }
     }
 
